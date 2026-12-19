@@ -62,7 +62,7 @@ function viewHome(){
   <div class="card">
     <div class="muted">يوم ${escN(day.d)} · ${esc(D.plan.weeks[day.w-1].title)} · ${escN(day.min)} دقيقة</div>
     <ul class="checklist" id="home-plan">
-      ${day.tasks.map((t,i)=>`<li><input type="checkbox" data-i="${i}" ${(S.plan[todayISO()]||[])[i]?'checked':''}><span>${esc(t)}</span></li>`).join('')}
+      ${day.tasks.map((t,i)=>taskLine(t,i,(S.plan[todayISO()]||[])[i])).join('')}
     </ul>
   </div>
 

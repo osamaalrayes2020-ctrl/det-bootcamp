@@ -18,7 +18,7 @@ function viewDay(n){
   render(`<div style="display:flex;align-items:center;gap:10px;margin-top:14px">
     <button class="btn ghost sm" onclick="location.hash='#/'">→</button>
     <div><b style="font-size:17px">يوم ${d.d} · ${esc(d.title)}</b><div class="muted" style="font-size:12px">${d.date} · ${d.min} دقيقة</div></div></div>
-  <div class="card"><ul class="checklist" id="daylist">${d.tasks.map((t,i)=>`<li><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${esc(t)}</span></li>`).join('')}</ul>
+  <div class="card"><ul class="checklist" id="daylist">${d.tasks.map((t,i)=>taskLine(t,i,done[i])).join('')}</ul>
   <div class="row"><button class="btn" onclick="location.hash='#/drills'">ابدأ التمارين</button></div></div>
   <div class="card gold"><b>قاعدة اليوم</b><div class="muted" style="margin-top:4px">لا تخرج من الجلسة قبل أن تكتب خطأً واحدًا فهمته. الخطأ المكتوب لا يعود.</div></div>`);
   $$('#daylist input').forEach(cb=>cb.addEventListener('change',()=>{S.plan[d.date]=S.plan[d.date]||[];S.plan[d.date][cb.dataset.i]=cb.checked;save();}));

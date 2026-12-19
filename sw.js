@@ -1,4 +1,4 @@
-const V='det-224071a4ee';
+const V='det-5d50096340';
 const CORE=["README.txt", "css/cairo.ttf", "css/style.css", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "index.html", "js/boot.js", "js/core.js", "js/data.js", "js/drills1.js", "js/drills2.js", "js/drills3.js", "js/mock.js", "js/scenes.js", "js/views1.js", "js/views2.js", "js/vocab.js", "manifest.webmanifest"];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));

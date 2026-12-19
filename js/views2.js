@@ -18,6 +18,15 @@ function viewDrills(){
   ${rows}`);
 }
 
+const LINKS=[['Read and Select','read-select'],['Fill in the Blanks','fill-blanks'],['Read and Complete','read-complete'],['Listen and Type','listen-type'],['Interactive Reading','int-reading'],['Interactive Listening','int-listening'],['Write About the Photo','write-photo'],['Interactive Writing','int-writing'],['Speak About the Photo','speak-photo'],['Read Then Speak','read-speak'],['Read, Then Speak','read-speak'],['Interactive Speaking','int-speaking'],['Writing Sample','writing-sample'],['Speaking Sample','speaking-sample'],['الكلمات','vocab'],['المحاكاة','mocks']];
+function linkFor(t){
+  for(const [k,v] of LINKS){if(t.indexOf(k)>=0)return v;}
+  return null;
+}
+function taskLine(t,i,checked){
+  const l=linkFor(t);
+  return `<li style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-i="${i}" ${checked?'checked':''}><span style="flex:1">${esc(t)}</span>${l?`<a href="#/drill/${l}" style="font-size:11px;color:var(--gold2);white-space:nowrap;padding-top:4px">${l==='vocab'||l==='mocks'?'افتح':'تمرين'}</a>`:''}</li>`;
+}
 function viewPlan(){
   let h=`<div class="sec-title"><h2>خطة 28 يومًا</h2><span class="muted">حتى 15 يناير</span></div>
   <div class="card"><div class="muted">${esc(D.meta.scale_note)}</div></div>`;
