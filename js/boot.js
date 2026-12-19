@@ -37,6 +37,7 @@ function route(){
     else if(parts[0]==='mocks')viewMocks();
     else if(parts[0]==='plan')viewPlan();
     else if(parts[0]==='progress')viewProgress();
+    else if(parts[0]==='vocab')viewVocab();
     else if(parts[0]==='day')viewDay(parts[1]);
     else viewHome();
   }catch(e){console.error(e);render('<div class="card">حدث خطأ في العرض. <button class="btn" onclick="location.hash=\'#/\';location.reload()">رجوع</button></div>');}

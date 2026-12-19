@@ -14,6 +14,7 @@ function viewDrills(){
   }).join('');
   render(`<div class="sec-title"><h2>التمارين</h2><span class="muted">${escN(allItemCount())} عنصر</span></div>
   <div class="card"><div class="muted">كل تمرين يعطيك النتيجة بعد الإرسال، ثم يعرض كل سؤال مع إجابتك والجواب الصحيح والشرح.</div></div>
+  <a class="tcard" href="#/vocab"><div class="tnum">★</div><div class="tbody"><b>بنك الكلمات</b><small>${escN(D.vocab.length)} كلمة بنطق ومعنى ومثال</small></div></a>
   ${rows}`);
 }
 

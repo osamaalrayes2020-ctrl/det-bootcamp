@@ -71,6 +71,13 @@ function viewHome(){
   <div class="card center"><div class="muted">${escN(D.tasks.length)} نوع سؤال رسمي، مرتّبة بترتيب الاختبار</div>
   <div class="row"><button class="btn ghost" onclick="location.hash='#/tasks'">افتح القائمة كاملة</button></div></div>
 
+  <div class="sec-title"><h2>بنك الكلمات</h2><a href="#/vocab">افتح البنك</a></div>
+  <div class="card">
+    <b>${escN(D.vocab.length)} كلمة عالية التكرار</b>
+    <div class="muted">جلسة 20 كلمة، كل كلمة بنطق صوتي ومعناها بالعربي ومثال. الكلمات التي لا تعرفها تعود أولًا.</div>
+    <div class="row"><button class="btn" onclick="startVocab(20)">ابدأ جلسة كلمات</button></div>
+  </div>
+
   <div class="sec-title"><h2>المحاكاة</h2><a href="#/mocks">كل المحاكيات</a></div>
   <div class="card">
     <b>محاكاة سريعة · 12 دقيقة</b>
